@@ -2,9 +2,9 @@ name: Locus Monorepo CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, dev, dinuja]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
 
 jobs:
   web-and-mcp:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-      - run: npm ci
+      - run: npm install
       - run: npm --workspace=packages/shared-types run build
       - run: npm --workspace=apps/mcp-server run build
       - run: npm --workspace=apps/web run lint
+      - run: npm --workspace=apps/web run build
 
   api-backend:
     name: Test & Package Spring Boot API
@@ -31,4 +31,4 @@ jobs:
           distribution: "temurin"
           java-version: "21"
           cache: "maven"
-      - run: cd apps/api && mvn -B test package -DskipTests=false
+      - run: cd apps/api && mvn -B test package
