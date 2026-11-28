@@ -1,0 +1,19 @@
+{
+  "name": "@locus/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Model Context Protocol (MCP) JSON-RPC 2.0 server for Locus IDE Agent Handoff",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@locus/shared-types": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

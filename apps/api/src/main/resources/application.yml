@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: locus-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/locus_db}
+    username: ${SPRING_DATASOURCE_USERNAME:locus}
+    password: ${SPRING_DATASOURCE_PASSWORD:locus_secret}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+locus:
+  github:
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:changeme}

@@ -1,0 +1,20 @@
+{
+  "name": "locus-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Locus — Spatial Developer Hub (AI-Native Project Management & MCP Execution Workspace)",
+  "workspaces": [
+    "apps/web",
+    "apps/mcp-server",
+    "packages/*"
+  ],
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker/docker-compose.yml down",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:mcp": "npm --workspace=apps/mcp-server run dev",
+    "dev:api": "cd apps/api && ./mvnw spring-boot:run",
+    "build:all": "npm --workspace=packages/shared-types run build && npm --workspace=apps/web run build && npm --workspace=apps/mcp-server run build",
+    "lint": "npm --workspace=apps/web run lint"
+  }
+}
